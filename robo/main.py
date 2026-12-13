@@ -3,6 +3,7 @@ import sys
 from logging.handlers import RotatingFileHandler
 from config.settings import SAIDA_DIR, ESTADO_DIR, exibir_config
 from modules.lote import executar_lote
+from modules.desktop import executar_desktop
 
 
 (SAIDA_DIR / "logs").mkdir(
@@ -36,7 +37,7 @@ def _em_construcao() -> None:
 COMANDOS = {
     "config": exibir_config,
     "lote": executar_lote,
-    "desktop": _em_construcao,
+    "desktop": executar_desktop,
     "catalogo": _em_construcao,
     "faturas": _em_construcao,
     "erp": _em_construcao,
