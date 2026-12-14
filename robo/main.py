@@ -6,6 +6,7 @@ from modules.lote import executar_lote
 from modules.desktop import executar_desktop
 from modules.catalogo import executar_catalogo
 from modules.faturas import executar_faturas
+from modules.erp import executar_erp
 
 (SAIDA_DIR / "logs").mkdir(parents=True, exist_ok=True)
 
@@ -32,7 +33,7 @@ COMANDOS = {
     "desktop": executar_desktop,
     "catalogo": executar_catalogo,
     "faturas": executar_faturas,
-    "erp": _em_construcao,
+    "erp": executar_erp,
     "portal": _em_construcao,
     "email": _em_construcao,
     "tudo": _em_construcao,
