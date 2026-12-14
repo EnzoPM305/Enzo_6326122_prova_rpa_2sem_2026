@@ -8,6 +8,7 @@ from modules.catalogo import executar_catalogo
 from modules.faturas import executar_faturas
 from modules.erp import executar_erp
 from modules.email import executar_email
+from modules.portal import executar_portal
 
 (SAIDA_DIR / "logs").mkdir(parents=True, exist_ok=True)
 
@@ -24,8 +25,13 @@ logging.basicConfig(
 )
 
 
-def _em_construcao() -> None:
-    logging.warning("Módulo ainda não implementado.")
+def executar_tudo() -> None:
+    executar_lote()
+    executar_catalogo()
+    executar_faturas()
+    executar_erp()
+    executar_portal()
+    executar_email()
 
 
 COMANDOS = {
@@ -35,9 +41,9 @@ COMANDOS = {
     "catalogo": executar_catalogo,
     "faturas": executar_faturas,
     "erp": executar_erp,
-    "portal": _em_construcao,
     "email": executar_email,
-    "tudo": _em_construcao,
+    "portal": executar_portal,
+    "tudo": executar_tudo
 }
 
 
