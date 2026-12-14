@@ -7,6 +7,7 @@ from modules.desktop import executar_desktop
 from modules.catalogo import executar_catalogo
 from modules.faturas import executar_faturas
 from modules.erp import executar_erp
+from modules.email import executar_email
 
 (SAIDA_DIR / "logs").mkdir(parents=True, exist_ok=True)
 
@@ -35,7 +36,7 @@ COMANDOS = {
     "faturas": executar_faturas,
     "erp": executar_erp,
     "portal": _em_construcao,
-    "email": _em_construcao,
+    "email": executar_email,
     "tudo": _em_construcao,
 }
 
