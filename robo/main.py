@@ -43,7 +43,7 @@ COMANDOS = {
     "erp": executar_erp,
     "email": executar_email,
     "portal": executar_portal,
-    "tudo": executar_tudo
+    "tudo": executar_tudo,
 }
 
 

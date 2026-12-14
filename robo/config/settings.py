@@ -8,7 +8,7 @@ RAIZ_DIR = ROBO_DIR.parent
 DADOS_DIR = RAIZ_DIR / "dados"
 SAIDA_DIR = ROBO_DIR / "saida"
 ESTADO_DIR = ROBO_DIR / "estado"
-load_dotenv(ROBO_DIR / ".env", override = False)
+load_dotenv(ROBO_DIR / ".env", override=False)
 
 
 def _para_bool(valor: str) -> bool:
@@ -16,7 +16,7 @@ def _para_bool(valor: str) -> bool:
 
 
 def carregar_config() -> dict[str, Any]:
-    load_dotenv(ROBO_DIR / ".env", override = False)
+    load_dotenv(ROBO_DIR / ".env", override=False)
     return {
         "ROBO_DIR": ROBO_DIR,
         "RAIZ_DIR": RAIZ_DIR,
@@ -30,12 +30,20 @@ def carregar_config() -> dict[str, Any]:
         "MODO_PRODUCAO": _para_bool(os.getenv("MODO_PRODUCAO", "False")),
         "LIMITE_ALCADA": float(os.getenv("LIMITE_ALCADA", "10000.00")),
         "LIMITE_MARKETING": float(os.getenv("LIMITE_MARKETING", "5000.00")),
-        "PORTAL_URL": str(os.getenv("PORTAL_URL", "http://localhost:8000/portal/login.html")),
+        "PORTAL_URL": str(
+            os.getenv("PORTAL_URL", "http://localhost:8000/portal/login.html")
+        ),
         "PORTAL_USUARIO": str(os.getenv("PORTAL_USUARIO", "robo.contas")),
         "PORTAL_SENHA": str(os.getenv("PORTAL_SENHA", "")),
-        "CATALOGO_URL": str(os.getenv("CATALOGO_URL", "http://localhost:8000/catalogo/")),
-        "API_COTACAO_URL": str(os.getenv("API_COTACAO_URL", "http://localhost:8000/api/cotacao")),
-        "API_ERP_URL": str(os.getenv("API_ERP_URL", "http://localhost:8000/api/erp/lancamentos")),
+        "CATALOGO_URL": str(
+            os.getenv("CATALOGO_URL", "http://localhost:8000/catalogo/")
+        ),
+        "API_COTACAO_URL": str(
+            os.getenv("API_COTACAO_URL", "http://localhost:8000/api/cotacao")
+        ),
+        "API_ERP_URL": str(
+            os.getenv("API_ERP_URL", "http://localhost:8000/api/erp/lancamentos")
+        ),
         "API_ERP_TOKEN": str(os.getenv("API_ERP_TOKEN", "")),
         "SMTP_HOST": str(os.getenv("SMTP_HOST", "localhost")),
         "SMTP_PORT": int(os.getenv("SMTP_PORT", "1025")),
@@ -43,10 +51,12 @@ def carregar_config() -> dict[str, Any]:
         "SMTP_USUARIO": str(os.getenv("SMTP_USUARIO", "robo@contafacil.com.br")),
         "SMTP_SENHA": str(os.getenv("SMTP_SENHA", "")),
         "EMAIL_REMETENTE": str(os.getenv("EMAIL_REMETENTE", "robo@contafacil.com.br")),
-        "EMAIL_DESTINATARIO": str(os.getenv("EMAIL_DESTINATARIO", "gestor@contafacil.com.br"))
+        "EMAIL_DESTINATARIO": str(
+            os.getenv("EMAIL_DESTINATARIO", "gestor@contafacil.com.br")
+        ),
     }
-    
-    
+
+
 def exibir_config() -> None:
     cfg = carregar_config()
     for chave, valor in cfg.items():
@@ -55,4 +65,3 @@ def exibir_config() -> None:
         else:
             valor_exibido = valor
         print(f"{chave}: {valor_exibido} ({type(valor).__name__})")
-

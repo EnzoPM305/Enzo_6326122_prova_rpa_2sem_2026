@@ -1,13 +1,11 @@
-
 import pytest
 
 from modules.lote import (
     normalizar_valor,
     validar_cnpj,
     normalizar_vencimento,
-    decidir_lote
+    decidir_lote,
 )
-
 
 CNPJ_VALIDO = "11.222.333/0001-81"
 
@@ -24,7 +22,7 @@ CNPJ_VALIDO = "11.222.333/0001-81"
         ("NaN", None),
         ("inf", None),
         ("-100,00", -100.0),
-    ]
+    ],
 )
 def test_normalizar_valor(entrada, esperado):
     assert normalizar_valor(entrada) == esperado
@@ -35,7 +33,7 @@ def test_normalizar_valor(entrada, esperado):
     [
         "11222333000181",
         "11.222.333/0001-81",
-    ]
+    ],
 )
 def test_cnpj_valido(entrada):
     valido, cnpj = validar_cnpj(entrada)
@@ -51,7 +49,7 @@ def test_cnpj_valido(entrada):
         "123456",
         "00000000000000",
         "11111111111111",
-    ]
+    ],
 )
 def test_cnpj_invalido(entrada):
     valido, cnpj = validar_cnpj(entrada)
@@ -66,7 +64,7 @@ def test_cnpj_invalido(entrada):
         ("12/12/2026", "12/12/2026"),
         ("2026-12-12", "12/12/2026"),
         (" 2026-12-12 ", "12/12/2026"),
-    ]
+    ],
 )
 def test_normalizar_vencimento(entrada, esperado):
     assert normalizar_vencimento(entrada) == esperado
@@ -83,28 +81,23 @@ def test_break_erro_critico():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "100,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         },
         {
             "id_pagamento": "002",
             "cnpj": CNPJ_VALIDO,
             "valor": "0",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         },
         {
             "id_pagamento": "003",
             "cnpj": CNPJ_VALIDO,
             "valor": "200,00",
-            "vencimento": "12/12/2026"
-        }
+            "vencimento": "12/12/2026",
+        },
     ]
 
-    resultado = decidir_lote(
-        registros,
-        {},
-        5000,
-        1000
-    )
+    resultado = decidir_lote(registros, {}, 5000, 1000)
 
     assert resultado[0]["status"] == "APROVADO"
     assert resultado[1]["status"] == "ERRO_CRITICO"
@@ -119,7 +112,7 @@ def test_valor_negativo():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "-50,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
@@ -134,7 +127,7 @@ def test_valor_invalido():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "abc",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
@@ -149,7 +142,7 @@ def test_limite_alcada():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "1500,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
@@ -164,7 +157,7 @@ def test_mudanca_limite_alcada():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "1500,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
@@ -179,20 +172,13 @@ def test_limite_marketing():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "800,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
-    fornecedores = {
-        CNPJ_VALIDO: "Marketing"
-    }
+    fornecedores = {CNPJ_VALIDO: "Marketing"}
 
-    resultado = decidir_lote(
-        registros,
-        fornecedores,
-        2000,
-        500
-    )
+    resultado = decidir_lote(registros, fornecedores, 2000, 500)
 
     assert resultado[0]["status"] == "AUDITORIA"
 
@@ -203,20 +189,13 @@ def test_marketing_dentro_limite():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "400,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
-    fornecedores = {
-        CNPJ_VALIDO: "Marketing"
-    }
+    fornecedores = {CNPJ_VALIDO: "Marketing"}
 
-    resultado = decidir_lote(
-        registros,
-        fornecedores,
-        2000,
-        500
-    )
+    resultado = decidir_lote(registros, fornecedores, 2000, 500)
 
     assert resultado[0]["status"] == "APROVADO"
 
@@ -227,15 +206,10 @@ def test_fornecedor_sem_cadastro():
             "id_pagamento": "001",
             "cnpj": CNPJ_VALIDO,
             "valor": "400,00",
-            "vencimento": "12/12/2026"
+            "vencimento": "12/12/2026",
         }
     ]
 
-    resultado = decidir_lote(
-        registros,
-        {},
-        2000,
-        500
-    )
+    resultado = decidir_lote(registros, {}, 2000, 500)
 
     assert resultado[0]["status"] == "APROVADO"

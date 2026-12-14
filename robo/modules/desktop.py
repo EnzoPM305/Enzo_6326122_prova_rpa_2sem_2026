@@ -1,4 +1,3 @@
-
 import csv
 import logging
 import time
@@ -9,7 +8,6 @@ import pyautogui
 import pygetwindow as gw
 
 from config.settings import SAIDA_DIR
-
 
 pyautogui.FAILSAFE = True
 pyautogui.PAUSE = 0.2
@@ -26,12 +24,7 @@ def carregar_aprovados() -> list[dict]:
 
     registros = []
 
-    with open(
-        caminho,
-        mode="r",
-        encoding="utf-8",
-        newline=""
-    ) as arquivo:
+    with open(caminho, mode="r", encoding="utf-8", newline="") as arquivo:
 
         leitor = csv.DictReader(arquivo)
 
@@ -74,10 +67,7 @@ def localizar_janela():
 
 
 def focar_primeiro_campo(janela) -> None:
-    pyautogui.click(
-        janela.left + 250,
-        janela.top + 90
-    )
+    pyautogui.click(janela.left + 250, janela.top + 90)
 
     time.sleep(0.2)
 
@@ -85,10 +75,7 @@ def focar_primeiro_campo(janela) -> None:
 def capturar_evidencia(nome: str) -> None:
     pasta = SAIDA_DIR / "evidencias"
 
-    pasta.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    pasta.mkdir(parents=True, exist_ok=True)
 
     caminho = pasta / nome
 
@@ -102,7 +89,7 @@ def lancar_pagamento(registro: dict, janela) -> bool:
         registro["id_pagamento"].strip(),
         registro["cnpj"].strip(),
         formatar_valor(registro["valor"]),
-        registro["vencimento"].strip()
+        registro["vencimento"].strip(),
     ]
 
     focar_primeiro_campo(janela)
@@ -120,20 +107,14 @@ def lancar_pagamento(registro: dict, janela) -> bool:
     erros = gw.getWindowsWithTitle("ERP Legado - Erro")
 
     if erros:
-        logging.error(
-            "Falha ao lançar o pagamento %s.",
-            registro["id_pagamento"]
-        )
+        logging.error("Falha ao lançar o pagamento %s.", registro["id_pagamento"])
 
         pyautogui.press("enter")
         time.sleep(0.3)
 
         return False
 
-    logging.info(
-        "Pagamento lançado: %s",
-        registro["id_pagamento"]
-    )
+    logging.info("Pagamento lançado: %s", registro["id_pagamento"])
 
     return True
 
@@ -141,10 +122,7 @@ def lancar_pagamento(registro: dict, janela) -> bool:
 def executar_desktop() -> None:
     registros = carregar_aprovados()
 
-    logging.info(
-        "Total de pagamentos aprovados encontrados: %s",
-        len(registros)
-    )
+    logging.info("Total de pagamentos aprovados encontrados: %s", len(registros))
 
     if not registros:
         logging.warning("Nenhum pagamento aprovado encontrado.")
@@ -170,15 +148,14 @@ def executar_desktop() -> None:
                 total_falhas += 1
                 logging.warning(
                     "Pagamento %s não foi lançado. Próximo item será processado.",
-                    registro["id_pagamento"]
+                    registro["id_pagamento"],
                 )
 
         except Exception:
             total_falhas += 1
 
             logging.exception(
-                "Erro inesperado no pagamento %s.",
-                registro.get("id_pagamento", "")
+                "Erro inesperado no pagamento %s.", registro.get("id_pagamento", "")
             )
 
     capturar_evidencia("erp_final.png")
@@ -187,5 +164,5 @@ def executar_desktop() -> None:
         "Processamento concluído. Lançados: %s | Falhas: %s | Total: %s",
         total_lancados,
         total_falhas,
-        len(registros)
+        len(registros),
     )
