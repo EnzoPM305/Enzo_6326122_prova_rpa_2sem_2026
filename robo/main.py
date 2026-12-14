@@ -4,18 +4,13 @@ from logging.handlers import RotatingFileHandler
 from config.settings import SAIDA_DIR, ESTADO_DIR, exibir_config
 from modules.lote import executar_lote
 from modules.desktop import executar_desktop
+from modules.catalogo import executar_catalogo
+from modules.faturas import executar_faturas
 
-
-(SAIDA_DIR / "logs").mkdir(
-    parents=True,
-    exist_ok=True
-)
+(SAIDA_DIR / "logs").mkdir(parents=True, exist_ok=True)
 
 handler_arquivo = RotatingFileHandler(
-    SAIDA_DIR / "logs" / "robo.log",
-    maxBytes=1_048_576,
-    backupCount=3,
-    encoding="utf-8"
+    SAIDA_DIR / "logs" / "robo.log", maxBytes=1_048_576, backupCount=3, encoding="utf-8"
 )
 
 handler_console = logging.StreamHandler()
@@ -23,10 +18,7 @@ handler_console = logging.StreamHandler()
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(threadName)s | %(message)s",
-    handlers=[
-        handler_arquivo,
-        handler_console
-    ]
+    handlers=[handler_arquivo, handler_console],
 )
 
 
@@ -38,8 +30,8 @@ COMANDOS = {
     "config": exibir_config,
     "lote": executar_lote,
     "desktop": executar_desktop,
-    "catalogo": _em_construcao,
-    "faturas": _em_construcao,
+    "catalogo": executar_catalogo,
+    "faturas": executar_faturas,
     "erp": _em_construcao,
     "portal": _em_construcao,
     "email": _em_construcao,
@@ -86,6 +78,7 @@ def main() -> None:
                     logging.exception("Falha ao executar o comando: %s", exc)
             else:
                 logging.error("Opção inválida.")
+
 
 if __name__ == "__main__":
     main()
